@@ -1,0 +1,13 @@
+node_modules/
+test-results/
+playwright-report/
+playwright/.cache/
+.netlify/
+.claude/
+_diag/
+_probe.mjs
+_diag.mjs
+_demo_shot.mjs
+_demo-*.png
+*.log
+.DS_Store

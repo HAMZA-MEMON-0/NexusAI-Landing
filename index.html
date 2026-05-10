@@ -3,28 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NexusAI - Your Intelligent Assistant</title>
-  <meta name="description" content="NexusAI - The smartest AI assistant in your pocket. Boost productivity, automate tasks, and unlock insights.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236a11cb'/%3E%3Cstop offset='100%25' stop-color='%232575fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='url(%23g)'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='55' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+  <title>NexusAI — The Intelligent Assistant Built for Modern Work</title>
+  <meta name="description" content="NexusAI is the AI companion that learns how you work. Automate the busywork, surface the signal, and ship more — beautifully crafted for the way you think.">
+  <meta name="theme-color" content="#0a0613">
+  <meta property="og:title" content="NexusAI — The Intelligent Assistant Built for Modern Work">
+  <meta property="og:description" content="The AI companion that learns how you work. Designed and built by Hamza Memon.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='50%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath d='M28 72V28h8l28 30V28h8v44h-8L36 42v30z' fill='white'/%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+  <!-- ========== PRELOADER ========== -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <div class="preloader__logo">
+        <svg viewBox="0 0 100 100" width="64" height="64">
+          <defs>
+            <linearGradient id="preGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a855f7"/>
+              <stop offset="50%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" rx="24" fill="url(#preGrad)"/>
+          <path d="M28 72V28h8l28 30V28h8v44h-8L36 42v30z" fill="white"/>
+        </svg>
+      </div>
+      <div class="preloader__bar"><span></span></div>
+      <div class="preloader__text">Loading experience<span class="preloader__dots"></span></div>
+    </div>
+  </div>
+
+  <!-- ========== CUSTOM CURSOR ========== -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ========== SCROLL PROGRESS ========== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ========== NOISE TEXTURE OVERLAY ========== -->
+  <div class="noise" aria-hidden="true"></div>
+
+  <!-- ========== ANIMATED BACKGROUND BLOBS ========== -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="bg-blob bg-blob--1"></div>
+    <div class="bg-blob bg-blob--2"></div>
+    <div class="bg-blob bg-blob--3"></div>
+  </div>
+
   <!-- ========== HEADER / NAV ========== -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#" class="logo">Nexus<span>AI</span></a>
+      <a href="#" class="logo" data-cursor="hover">
+        <svg viewBox="0 0 100 100" width="32" height="32" class="logo__mark">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a855f7"/>
+              <stop offset="50%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#06b6d4"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" rx="24" fill="url(#logoGrad)"/>
+          <path d="M28 72V28h8l28 30V28h8v44h-8L36 42v30z" fill="white"/>
+        </svg>
+        <span class="logo__text">Nexus<span class="logo__accent">AI</span></span>
+      </a>
       <nav class="nav" id="nav">
-        <a href="#features">Features</a>
-        <a href="#screenshots">Screenshots</a>
-        <a href="#testimonials">Testimonials</a>
-        <a href="#cta" class="nav__cta">Get Started</a>
+        <a href="#features" data-cursor="hover">Features</a>
+        <a href="#integrations" data-cursor="hover">Integrations</a>
+        <a href="#demo" data-cursor="hover">Demo</a>
+        <a href="#pricing" data-cursor="hover">Pricing</a>
+        <a href="#faq" data-cursor="hover">FAQ</a>
+        <a href="#cta" class="nav__cta" data-cursor="hover">
+          Get a Demo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
       </nav>
       <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-        <span></span>
         <span></span>
         <span></span>
       </button>
@@ -33,339 +95,656 @@
 
   <!-- ========== HERO SECTION ========== -->
   <section class="hero" id="hero">
-    <!-- Animated background particles -->
-    <div class="hero__particles" id="heroParticles"></div>
-    <div class="hero__glow hero__glow--1"></div>
-    <div class="hero__glow hero__glow--2"></div>
-    <div class="hero__glow hero__glow--3"></div>
+    <div class="hero__mesh" aria-hidden="true"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
 
     <div class="container hero__inner">
       <div class="hero__content">
-        <div class="hero__badge">
-          <span class="hero__badge-dot"></span>
-          Powered by Next-Gen AI
-        </div>
+        <a href="#features" class="hero__badge" data-cursor="hover">
+          <span class="hero__badge-pulse"></span>
+          <span class="hero__badge-text">New · v3.2 just shipped</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
         <h1 class="hero__title">
-          The Smartest <span class="gradient-text">AI Assistant</span> in Your Pocket
+          <span class="hero__line">The intelligent</span>
+          <span class="hero__line"><span class="gradient-text">assistant</span> built</span>
+          <span class="hero__line">for modern work.</span>
         </h1>
-        <p class="hero__subtitle">Boost your productivity, automate tasks, and unlock insights with NexusAI. Your personal AI companion that learns and adapts to you.</p>
+
+        <p class="hero__subtitle">
+          NexusAI learns how you think, automates the busywork, and surfaces the signal — so you can spend your day on what actually matters.
+        </p>
+
         <div class="hero__actions">
-          <a href="#cta" class="btn btn--primary hero__cta">
-            <span>Download Now</span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <a href="#cta" class="btn btn--primary magnetic" data-cursor="hover">
+            <span>Start free trial</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-          <a href="#features" class="btn btn--glass hero__cta-secondary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span>See How It Works</span>
+          <a href="#how" class="btn btn--ghost magnetic" data-cursor="hover">
+            <span class="btn__play">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </span>
+            <span>Watch the demo</span>
+            <span class="btn__time">2 min</span>
           </a>
         </div>
+
         <div class="hero__trust">
           <div class="hero__avatars">
-            <div class="hero__avatar" style="background: linear-gradient(135deg, #6a11cb, #2575fc);">H</div>
-            <div class="hero__avatar" style="background: linear-gradient(135deg, #ff6a00, #ee0979);">M</div>
-            <div class="hero__avatar" style="background: linear-gradient(135deg, #11998e, #38ef7d);">A</div>
-            <div class="hero__avatar" style="background: linear-gradient(135deg, #2575fc, #00d2ff);">K</div>
+            <div class="hero__avatar" style="background: linear-gradient(135deg, #a855f7, #6366f1);">SC</div>
+            <div class="hero__avatar" style="background: linear-gradient(135deg, #f472b6, #ec4899);">MR</div>
+            <div class="hero__avatar" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">PK</div>
+            <div class="hero__avatar" style="background: linear-gradient(135deg, #10b981, #14b8a6);">DL</div>
           </div>
           <div class="hero__trust-text">
-            <strong>500K+</strong> professionals already use NexusAI
+            <div class="hero__stars">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <strong>4.9/5</strong> from 12,400+ reviews
           </div>
         </div>
       </div>
-      <div class="hero__image">
-        <div class="hero__phone-wrapper">
-          <div class="hero__phone-ring hero__phone-ring--1"></div>
-          <div class="hero__phone-ring hero__phone-ring--2"></div>
-          <div class="phone-mockup">
-            <div class="phone-mockup__frame">
-              <div class="phone-mockup__notch"></div>
-              <div class="phone-mockup__screen">
-                <div class="phone-ui">
-                  <div class="phone-ui__status">
-                    <span>9:41</span>
-                    <div class="phone-ui__status-icons">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><rect x="17" y="4" width="4" height="16" rx="1"/><rect x="11" y="8" width="4" height="12" rx="1"/><rect x="5" y="12" width="4" height="8" rx="1"/></svg>
-                    </div>
-                  </div>
-                  <div class="phone-ui__header">
-                    <div class="phone-ui__header-avatar">N</div>
-                    <div>
-                      <div class="phone-ui__header-name">NexusAI</div>
-                      <div class="phone-ui__header-status">Online</div>
-                    </div>
-                  </div>
-                  <div class="phone-ui__chat">
-                    <div class="phone-ui__msg phone-ui__msg--ai">
-                      <div class="phone-ui__msg-bubble">Hey! How can I help you today?</div>
-                      <span class="phone-ui__msg-time">9:41 AM</span>
-                    </div>
-                    <div class="phone-ui__msg phone-ui__msg--user">
-                      <div class="phone-ui__msg-bubble">Summarize my emails please</div>
-                      <span class="phone-ui__msg-time">9:41 AM</span>
-                    </div>
-                    <div class="phone-ui__msg phone-ui__msg--ai">
-                      <div class="phone-ui__msg-bubble">
-                        You have <strong>3 important</strong> emails:
-                        <div class="phone-ui__email-list">
-                          <div class="phone-ui__email-item">
-                            <div class="phone-ui__email-dot" style="background:#38ef7d"></div>
-                            <span>Team standup at 10 AM</span>
-                          </div>
-                          <div class="phone-ui__email-item">
-                            <div class="phone-ui__email-dot" style="background:#2575fc"></div>
-                            <span>Invoice from ClientX</span>
-                          </div>
-                          <div class="phone-ui__email-item">
-                            <div class="phone-ui__email-dot" style="background:#ee0979"></div>
-                            <span>PR review requested</span>
-                          </div>
-                        </div>
+
+      <div class="hero__visual">
+        <div class="hero__orbit hero__orbit--1"></div>
+        <div class="hero__orbit hero__orbit--2"></div>
+
+        <!-- Floating accent cards -->
+        <div class="float-card float-card--top" data-parallax="0.3">
+          <div class="float-card__icon" style="background: linear-gradient(135deg, #10b981, #14b8a6);">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <div class="float-card__title">Task completed</div>
+            <div class="float-card__sub">Auto-scheduled by AI</div>
+          </div>
+        </div>
+
+        <div class="float-card float-card--bottom" data-parallax="-0.2">
+          <div class="float-card__spark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#sparkG)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <defs><linearGradient id="sparkG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="float-card__title">+38% productivity</div>
+            <div class="float-card__sub">This week</div>
+          </div>
+        </div>
+
+        <!-- Phone mockup -->
+        <div class="phone">
+          <div class="phone__shine"></div>
+          <div class="phone__notch"></div>
+          <div class="phone__screen">
+            <div class="phone-ui">
+              <div class="phone-ui__status">
+                <span>9:41</span>
+                <div class="phone-ui__icons">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+                  <svg width="14" height="10" viewBox="0 0 24 16" fill="white"><rect x="0" y="2" width="20" height="12" rx="3" stroke="white" stroke-width="1" fill="none"/><rect x="2" y="4" width="14" height="8" rx="1" fill="white"/><rect x="21" y="6" width="2" height="4" rx="1" fill="white"/></svg>
+                </div>
+              </div>
+              <div class="phone-ui__header">
+                <div class="phone-ui__avatar">
+                  <svg viewBox="0 0 100 100" width="32" height="32"><defs><linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#pg)"/><path d="M28 72V28h8l28 30V28h8v44h-8L36 42v30z" fill="white"/></svg>
+                </div>
+                <div>
+                  <div class="phone-ui__name">NexusAI <svg width="12" height="12" viewBox="0 0 24 24" fill="#06b6d4"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z" stroke="#06b6d4" stroke-width="2" fill="none"/></svg></div>
+                  <div class="phone-ui__status-text"><span class="phone-ui__pulse"></span> Active now</div>
+                </div>
+              </div>
+              <div class="phone-ui__chat">
+                <div class="phone-ui__msg phone-ui__msg--ai">
+                  <div class="phone-ui__bubble">Good morning, Hamza. You have 3 priorities today.</div>
+                </div>
+                <div class="phone-ui__msg phone-ui__msg--user">
+                  <div class="phone-ui__bubble">Brief me on the design review.</div>
+                </div>
+                <div class="phone-ui__msg phone-ui__msg--ai">
+                  <div class="phone-ui__bubble">
+                    <strong>Design Review · 2 PM</strong>
+                    <div class="phone-ui__list">
+                      <div class="phone-ui__list-item">
+                        <span class="phone-ui__dot" style="background:#a855f7"></span>
+                        <span>5 mockups to approve</span>
                       </div>
-                      <span class="phone-ui__msg-time">9:42 AM</span>
-                    </div>
-                    <div class="phone-ui__typing">
-                      <div class="phone-ui__typing-dot"></div>
-                      <div class="phone-ui__typing-dot"></div>
-                      <div class="phone-ui__typing-dot"></div>
-                    </div>
-                  </div>
-                  <div class="phone-ui__input">
-                    <input type="text" placeholder="Ask anything..." disabled>
-                    <div class="phone-ui__send-btn">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                      <div class="phone-ui__list-item">
+                        <span class="phone-ui__dot" style="background:#06b6d4"></span>
+                        <span>2 dev questions queued</span>
+                      </div>
+                      <div class="phone-ui__list-item">
+                        <span class="phone-ui__dot" style="background:#10b981"></span>
+                        <span>Sprint feedback summary</span>
+                      </div>
                     </div>
                   </div>
                 </div>
+                <div class="phone-ui__typing">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="phone-ui__input">
+                <input type="text" placeholder="Ask NexusAI anything…" disabled>
+                <button class="phone-ui__send">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+                </button>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="scroll-arrow" id="scrollArrow">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M7 13l5 5 5-5"></path>
-        <path d="M7 6l5 5 5-5"></path>
-      </svg>
+
+    <a href="#trust" class="scroll-hint" data-cursor="hover">
+      <span>Scroll to explore</span>
+      <div class="scroll-hint__line"></div>
+    </a>
+  </section>
+
+  <!-- ========== TRUST / LOGOS MARQUEE ========== -->
+  <section class="trust" id="trust">
+    <div class="container">
+      <p class="trust__label">Trusted by teams shipping work at</p>
+    </div>
+    <div class="marquee">
+      <div class="marquee__track">
+        <div class="marquee__item">stripe</div>
+        <div class="marquee__item">linear</div>
+        <div class="marquee__item">notion</div>
+        <div class="marquee__item">vercel</div>
+        <div class="marquee__item">framer</div>
+        <div class="marquee__item">figma</div>
+        <div class="marquee__item">supabase</div>
+        <div class="marquee__item">shopify</div>
+        <!-- Duplicate for seamless loop -->
+        <div class="marquee__item" aria-hidden="true">stripe</div>
+        <div class="marquee__item" aria-hidden="true">linear</div>
+        <div class="marquee__item" aria-hidden="true">notion</div>
+        <div class="marquee__item" aria-hidden="true">vercel</div>
+        <div class="marquee__item" aria-hidden="true">framer</div>
+        <div class="marquee__item" aria-hidden="true">figma</div>
+        <div class="marquee__item" aria-hidden="true">supabase</div>
+        <div class="marquee__item" aria-hidden="true">shopify</div>
+      </div>
     </div>
   </section>
 
-  <!-- ========== STATS BAR ========== -->
-  <section class="stats">
+  <!-- ========== AWARDS / FEATURED ON ========== -->
+  <section class="awards" id="awards">
+    <div class="container awards__inner">
+      <div class="awards__item reveal">
+        <div class="awards__icon" style="background: linear-gradient(135deg, #fb923c, #ef4444);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+        </div>
+        <div class="awards__text">
+          <div class="awards__rank">#1 Product</div>
+          <div class="awards__src">of the Day · Product Hunt</div>
+        </div>
+      </div>
+      <div class="awards__item reveal">
+        <div class="awards__icon" style="background: linear-gradient(135deg, #10b981, #06b6d4);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </div>
+        <div class="awards__text">
+          <div class="awards__rank">"Genuinely useful"</div>
+          <div class="awards__src">— TechCrunch</div>
+        </div>
+      </div>
+      <div class="awards__item reveal">
+        <div class="awards__icon" style="background: linear-gradient(135deg, #a855f7, #6366f1);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        </div>
+        <div class="awards__text">
+          <div class="awards__rank">SOC 2 Type II</div>
+          <div class="awards__src">Certified · 2026</div>
+        </div>
+      </div>
+      <div class="awards__item reveal">
+        <div class="awards__icon" style="background: linear-gradient(135deg, #f472b6, #ec4899);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="awards__text">
+          <div class="awards__rank">4.9 ★ Rating</div>
+          <div class="awards__src">12,400+ App Store reviews</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section class="stats" id="stats">
     <div class="container stats__inner">
-      <div class="stat">
-        <span class="stat__number" data-target="500000" data-suffix="+">0</span>
-        <span class="stat__label">Active Users</span>
+      <div class="stat reveal">
+        <div class="stat__num"><span data-target="500" data-suffix="K+">0</span></div>
+        <div class="stat__label">Active users worldwide</div>
       </div>
-      <div class="stat">
-        <span class="stat__number" data-target="99.9" data-suffix="%" data-decimal="true">0</span>
-        <span class="stat__label">Uptime</span>
+      <div class="stat reveal">
+        <div class="stat__num"><span data-target="14" data-suffix="hrs">0</span></div>
+        <div class="stat__label">Saved per user, per week</div>
       </div>
-      <div class="stat">
-        <span class="stat__number" data-target="4.9" data-suffix="/5" data-decimal="true">0</span>
-        <span class="stat__label">User Rating</span>
+      <div class="stat reveal">
+        <div class="stat__num"><span data-target="99.9" data-suffix="%" data-decimal="true">0</span></div>
+        <div class="stat__label">Uptime, last 12 months</div>
       </div>
-      <div class="stat">
-        <span class="stat__number" data-target="150" data-suffix="+">0</span>
-        <span class="stat__label">Countries</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== FEATURES SECTION ========== -->
-  <section class="features" id="features">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-badge">Features</span>
-        <h2 class="section-title">Powerful Features</h2>
-        <p class="section-subtitle">Everything you need to supercharge your daily workflow</p>
-      </div>
-      <div class="features__grid">
-
-        <div class="feature-card" data-tilt>
-          <div class="feature-card__glow"></div>
-          <div class="feature-card__icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#fg1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <defs><linearGradient id="fg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#6a11cb"/><stop offset="100%" style="stop-color:#2575fc"/></linearGradient></defs>
-              <path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.58-3.25 3.93L12 22"/><path d="M12 2a4 4 0 0 0-4 4c0 1.95 1.4 3.58 3.25 3.93"/><path d="M9 10h6"/>
-            </svg>
-          </div>
-          <h3 class="feature-card__title">AI-Powered Insights</h3>
-          <p class="feature-card__text">Get smart recommendations and actionable insights tailored to your habits and preferences.</p>
-        </div>
-
-        <div class="feature-card" data-tilt>
-          <div class="feature-card__glow"></div>
-          <div class="feature-card__icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#fg2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <defs><linearGradient id="fg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff6a00"/><stop offset="100%" style="stop-color:#ee0979"/></linearGradient></defs>
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </div>
-          <h3 class="feature-card__title">Bank-Level Security</h3>
-          <p class="feature-card__text">Your data is encrypted end-to-end. We never store personal information on our servers.</p>
-        </div>
-
-        <div class="feature-card" data-tilt>
-          <div class="feature-card__glow"></div>
-          <div class="feature-card__icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#fg3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <defs><linearGradient id="fg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#11998e"/><stop offset="100%" style="stop-color:#38ef7d"/></linearGradient></defs>
-              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-            </svg>
-          </div>
-          <h3 class="feature-card__title">Real-Time Sync</h3>
-          <p class="feature-card__text">Seamlessly sync across all your devices. Start on your phone, continue on your laptop.</p>
-        </div>
-
-        <div class="feature-card" data-tilt>
-          <div class="feature-card__glow"></div>
-          <div class="feature-card__icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#fg4)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <defs><linearGradient id="fg4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#6a11cb"/><stop offset="100%" style="stop-color:#2575fc"/></linearGradient></defs>
-              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-            </svg>
-          </div>
-          <h3 class="feature-card__title">Smart Scheduling</h3>
-          <p class="feature-card__text">Let AI manage your calendar. It learns your patterns and suggests optimal meeting times.</p>
-        </div>
-
-        <div class="feature-card" data-tilt>
-          <div class="feature-card__glow"></div>
-          <div class="feature-card__icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#fg5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <defs><linearGradient id="fg5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff6a00"/><stop offset="100%" style="stop-color:#ee0979"/></linearGradient></defs>
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
-          </div>
-          <h3 class="feature-card__title">Natural Conversations</h3>
-          <p class="feature-card__text">Talk to NexusAI like a friend. It understands context, tone, and even humor.</p>
-        </div>
-
-        <div class="feature-card" data-tilt>
-          <div class="feature-card__glow"></div>
-          <div class="feature-card__icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#fg6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <defs><linearGradient id="fg6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#11998e"/><stop offset="100%" style="stop-color:#38ef7d"/></linearGradient></defs>
-              <path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>
-            </svg>
-          </div>
-          <h3 class="feature-card__title">Advanced Analytics</h3>
-          <p class="feature-card__text">Track your productivity trends with beautiful charts and personalized reports.</p>
-        </div>
-
+      <div class="stat reveal">
+        <div class="stat__num"><span data-target="150" data-suffix="+">0</span></div>
+        <div class="stat__label">Countries, one platform</div>
       </div>
     </div>
   </section>
 
-  <!-- ========== SCREENSHOTS SECTION ========== -->
-  <section class="screenshots" id="screenshots">
+  <!-- ========== FEATURES (BENTO GRID) ========== -->
+  <section class="bento" id="features">
     <div class="container">
-      <div class="section-header">
-        <span class="section-badge">Preview</span>
-        <h2 class="section-title">App in Action</h2>
-        <p class="section-subtitle">See how NexusAI transforms your daily routine</p>
+      <div class="section-header reveal">
+        <span class="section-badge"><span class="section-badge__dot"></span> Features</span>
+        <h2 class="section-title">A toolkit that <span class="gradient-text">thinks ahead</span>.</h2>
+        <p class="section-subtitle">Six features designed to dissolve the friction between intent and action.</p>
       </div>
-      <div class="screenshots__showcase">
 
-        <!-- Phone 1: Dashboard -->
-        <div class="showcase-phone" data-label="Dashboard">
-          <div class="showcase-phone__frame">
-            <div class="showcase-phone__notch"></div>
-            <div class="showcase-phone__screen" style="background: linear-gradient(180deg, #0f0c29, #1a1a3e);">
-              <div class="mockup-dash">
-                <div class="mockup-dash__greeting">Good Morning</div>
-                <div class="mockup-dash__name">Hamza</div>
-                <div class="mockup-dash__stats-row">
-                  <div class="mockup-dash__stat-box" style="background: linear-gradient(135deg, rgba(106,17,203,0.3), rgba(37,117,252,0.3));">
-                    <div class="mockup-dash__stat-num">12</div>
-                    <div class="mockup-dash__stat-lbl">Tasks</div>
-                  </div>
-                  <div class="mockup-dash__stat-box" style="background: linear-gradient(135deg, rgba(255,106,0,0.3), rgba(238,9,121,0.3));">
-                    <div class="mockup-dash__stat-num">5</div>
-                    <div class="mockup-dash__stat-lbl">Meetings</div>
-                  </div>
-                </div>
-                <div class="mockup-dash__chart">
-                  <div class="mockup-dash__chart-title">Productivity</div>
-                  <div class="mockup-dash__chart-bars">
-                    <div class="mockup-dash__bar" style="height:45%; background: linear-gradient(180deg, #6a11cb, #2575fc);"><span>M</span></div>
-                    <div class="mockup-dash__bar" style="height:70%; background: linear-gradient(180deg, #6a11cb, #2575fc);"><span>T</span></div>
-                    <div class="mockup-dash__bar" style="height:55%; background: linear-gradient(180deg, #6a11cb, #2575fc);"><span>W</span></div>
-                    <div class="mockup-dash__bar" style="height:85%; background: linear-gradient(180deg, #ff6a00, #ee0979);"><span>T</span></div>
-                    <div class="mockup-dash__bar" style="height:65%; background: linear-gradient(180deg, #6a11cb, #2575fc);"><span>F</span></div>
-                  </div>
-                </div>
-                <div class="mockup-dash__card">
-                  <div class="mockup-dash__card-icon" style="background: linear-gradient(135deg, #11998e, #38ef7d);"></div>
-                  <div class="mockup-dash__card-text">
-                    <div class="mockup-dash__card-title">Next: Team Standup</div>
-                    <div class="mockup-dash__card-sub">10:00 AM - 10:30 AM</div>
-                  </div>
-                </div>
+      <div class="bento__grid">
+
+        <!-- Big card: AI insights -->
+        <div class="bento-card bento-card--lg reveal" data-tilt>
+          <div class="bento-card__glow"></div>
+          <div class="bento-card__content">
+            <div class="bento-card__icon" style="background: linear-gradient(135deg, rgba(168,85,247,.2), rgba(99,102,241,.2)); border-color: rgba(168,85,247,.3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            </div>
+            <h3 class="bento-card__title">AI-powered insights that learn your patterns</h3>
+            <p class="bento-card__text">NexusAI quietly observes how you work, then surfaces the right context at the right moment — no prompts required.</p>
+
+            <div class="bento-demo">
+              <div class="bento-demo__row">
+                <span class="bento-demo__label">Most productive window</span>
+                <span class="bento-demo__value">9:30 – 11:45 AM</span>
+              </div>
+              <div class="bento-demo__bars">
+                <div style="height:35%"></div>
+                <div style="height:60%"></div>
+                <div style="height:88%"></div>
+                <div style="height:92%"></div>
+                <div style="height:75%"></div>
+                <div style="height:48%"></div>
+                <div style="height:30%"></div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Phone 2: Analytics -->
-        <div class="showcase-phone showcase-phone--center" data-label="Analytics">
-          <div class="showcase-phone__frame">
-            <div class="showcase-phone__notch"></div>
-            <div class="showcase-phone__screen" style="background: linear-gradient(180deg, #0f0c29, #1a1a3e);">
-              <div class="mockup-analytics">
-                <div class="mockup-analytics__title">Weekly Report</div>
-                <div class="mockup-analytics__big-number">87<span>%</span></div>
-                <div class="mockup-analytics__label">Productivity Score</div>
-                <div class="mockup-analytics__ring">
-                  <svg viewBox="0 0 120 120" width="100" height="100">
-                    <circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,0.1)" stroke-width="10" fill="none"/>
-                    <circle cx="60" cy="60" r="50" stroke="url(#ringGrad)" stroke-width="10" fill="none" stroke-dasharray="272" stroke-dashoffset="35" stroke-linecap="round" transform="rotate(-90 60 60)"/>
-                    <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6a11cb"/><stop offset="100%" stop-color="#2575fc"/></linearGradient></defs>
-                  </svg>
-                </div>
-                <div class="mockup-analytics__rows">
-                  <div class="mockup-analytics__row"><span class="mockup-analytics__dot" style="background:#2575fc"></span><span>Tasks Done</span><strong>42</strong></div>
-                  <div class="mockup-analytics__row"><span class="mockup-analytics__dot" style="background:#38ef7d"></span><span>Hours Saved</span><strong>14h</strong></div>
-                  <div class="mockup-analytics__row"><span class="mockup-analytics__dot" style="background:#ee0979"></span><span>Emails Handled</span><strong>128</strong></div>
-                </div>
+        <!-- Security -->
+        <div class="bento-card reveal" data-tilt>
+          <div class="bento-card__glow"></div>
+          <div class="bento-card__content">
+            <div class="bento-card__icon" style="background: linear-gradient(135deg, rgba(244,114,182,.2), rgba(236,72,153,.2)); border-color: rgba(244,114,182,.3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 class="bento-card__title">End-to-end encrypted</h3>
+            <p class="bento-card__text">SOC 2 Type II certified. Your data never trains our models — and never leaves your account.</p>
+            <div class="bento-tags">
+              <span>SOC 2</span><span>GDPR</span><span>HIPAA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Realtime sync -->
+        <div class="bento-card reveal" data-tilt>
+          <div class="bento-card__glow"></div>
+          <div class="bento-card__content">
+            <div class="bento-card__icon" style="background: linear-gradient(135deg, rgba(6,182,212,.2), rgba(59,130,246,.2)); border-color: rgba(6,182,212,.3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+            </div>
+            <h3 class="bento-card__title">Realtime sync, every device</h3>
+            <p class="bento-card__text">Pick up exactly where you left off — phone, laptop, tablet, browser. Latency under 80ms worldwide.</p>
+          </div>
+        </div>
+
+        <!-- Smart scheduling -->
+        <div class="bento-card reveal" data-tilt>
+          <div class="bento-card__glow"></div>
+          <div class="bento-card__content">
+            <div class="bento-card__icon" style="background: linear-gradient(135deg, rgba(16,185,129,.2), rgba(20,184,166,.2)); border-color: rgba(16,185,129,.3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3 class="bento-card__title">Calendar that defends your focus</h3>
+            <p class="bento-card__text">Auto-blocks deep work, reschedules conflicts, and quietly holds the line on your best hours.</p>
+          </div>
+        </div>
+
+        <!-- Big card: Conversations -->
+        <div class="bento-card bento-card--lg reveal" data-tilt>
+          <div class="bento-card__glow"></div>
+          <div class="bento-card__content">
+            <div class="bento-card__icon" style="background: linear-gradient(135deg, rgba(251,146,60,.2), rgba(244,114,182,.2)); border-color: rgba(251,146,60,.3);">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3 class="bento-card__title">Conversations that feel human</h3>
+            <p class="bento-card__text">Tone, context, follow-ups, even your particular brand of dry humor — NexusAI gets it on the first try.</p>
+
+            <div class="bento-chat">
+              <div class="bento-chat__msg bento-chat__msg--user">Push the kickoff to next Tuesday and let the team know.</div>
+              <div class="bento-chat__msg bento-chat__msg--ai">
+                <span class="bento-chat__check">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                Done — moved to Tue 11 AM. Drafted a Slack note for your review.
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Phone 3: AI Chat -->
-        <div class="showcase-phone" data-label="AI Chat">
-          <div class="showcase-phone__frame">
-            <div class="showcase-phone__notch"></div>
-            <div class="showcase-phone__screen" style="background: linear-gradient(180deg, #0f0c29, #1a1a3e);">
-              <div class="mockup-chat">
-                <div class="mockup-chat__header">
-                  <div class="mockup-chat__avatar">N</div>
-                  <div><div class="mockup-chat__name">NexusAI</div><div class="mockup-chat__online">Online</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INTEGRATIONS ========== -->
+  <section class="integrations" id="integrations">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge"><span class="section-badge__dot"></span> Integrations</span>
+        <h2 class="section-title">Plays nicely with <span class="gradient-text">your stack</span>.</h2>
+        <p class="section-subtitle">40+ integrations, with new ones every week. No glue code, no maintenance.</p>
+      </div>
+
+      <div class="integrations__grid reveal">
+        <div class="int-tile" data-tilt><div class="int-tile__inner"><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.591-7.305z"/></svg><span>Stripe</span></div></div>
+        <div class="int-tile" data-tilt><div class="int-tile__inner"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg><span>Linear</span></div></div>
+        <div class="int-tile" data-tilt><div class="int-tile__inner"><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.234V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279V9.387l-1.215-.139c-.093-.514.28-.887.747-.933z"/></svg><span>Notion</span></div></div>
+        <div class="int-tile" data-tilt><div class="int-tile__inner"><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg><span>Slack</span></div></div>
+        <div class="int-tile" data-tilt><div class="int-tile__inner"><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M24 22.525H0l12-21.05 12 21.05z"/></svg><span>Vercel</span></div></div>
+        <div class="int-tile" data-tilt><div class="int-tile__inner"><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M8 24a4 4 0 0 1-4-4v-4h4v4h4V8a4 4 0 0 1 4-4h4v4h-4v8a4 4 0 0 1-4 4H8zM4 0h4v4H4V0z"/></svg><span>Framer</span></div></div>
+        <div class="int-tile" data-tilt><div class="int-tile__inner"><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm0 15.019h-.08c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v4.427c0 2.512-2.044 4.553-4.508 4.553zM8.066 8.981c-1.625.018-2.938 1.342-2.938 2.971s1.328 2.953 2.953 2.953h.054c1.703 0 3.038-1.348 3.038-3.069V8.981H8.066zm7.785 0H15.792c-2.476 0-4.49-2.014-4.49-4.49S13.317 0 15.792 0h.06c2.476 0 4.49 2.014 4.49 4.49S18.328 8.981 15.851 8.981zm-3.057-1.471h2.997c1.665 0 3.019-1.355 3.019-3.019S17.515 1.471 15.851 1.471h-3.057V7.51z"/></svg><span>Figma</span></div></div>
+        <div class="int-tile" data-tilt><div class="int-tile__inner"><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M21.362 9.354H12V.396a.396.396 0 0 0-.716-.233L2.203 12.424l-.401.562a1.04 1.04 0 0 0 .836 1.659H12V23.604a.396.396 0 0 0 .716.233l9.081-12.261.401-.562a1.04 1.04 0 0 0-.836-1.66z"/></svg><span>Supabase</span></div></div>
+        <div class="int-tile" data-tilt><div class="int-tile__inner"><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></div></div>
+        <div class="int-tile" data-tilt><div class="int-tile__inner"><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" opacity=".8"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" opacity=".6"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" opacity=".4"/></svg><span>Google</span></div></div>
+        <div class="int-tile" data-tilt><div class="int-tile__inner"><svg viewBox="0 0 24 24" width="36" height="36" fill="#fff"><path d="M22.5 6h-15A1.5 1.5 0 0 0 6 7.5v15A1.5 1.5 0 0 0 7.5 24h15a1.5 1.5 0 0 0 1.5-1.5v-15A1.5 1.5 0 0 0 22.5 6zM18 13.5h-1.5V18a1.5 1.5 0 0 1-3 0v-4.5H12a1.5 1.5 0 0 1 0-3h6a1.5 1.5 0 0 1 0 3z"/><path d="M16.5 0h-15A1.5 1.5 0 0 0 0 1.5v15A1.5 1.5 0 0 0 1.5 18H4.5V7.5A3 3 0 0 1 7.5 4.5H18V1.5A1.5 1.5 0 0 0 16.5 0z" opacity=".5"/></svg><span>Office</span></div></div>
+        <div class="int-tile int-tile--more" data-tilt><div class="int-tile__inner"><div class="int-tile__plus">+30</div><span>more</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DEMO / VIDEO ========== -->
+  <section class="demo" id="demo">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge"><span class="section-badge__dot"></span> See it in action</span>
+        <h2 class="section-title">Two minutes to <span class="gradient-text">change your week</span>.</h2>
+        <p class="section-subtitle">A real product walkthrough. No talking heads, no fluff — just the assistant doing the work.</p>
+      </div>
+
+      <div class="demo__player reveal" data-tilt id="demoPlayer">
+        <img class="demo__poster" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80&auto=format&fit=crop" alt="NexusAI dashboard preview" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+        <div class="demo__player-fallback"></div>
+        <div class="demo__overlay"></div>
+
+        <button class="demo__play" aria-label="Play demo" data-cursor="hover" id="demoPlay">
+          <span class="demo__play-pulse"></span>
+          <span class="demo__play-pulse demo__play-pulse--2"></span>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+
+        <div class="demo__chrome">
+          <div class="demo__dots"><span></span><span></span><span></span></div>
+          <div class="demo__url">app.nexusai.dev / your morning brief</div>
+        </div>
+
+        <div class="demo__caption">
+          <div class="demo__time" id="demoTime">00:00 / 00:14</div>
+          <div class="demo__title">Watch your morning brief assemble itself</div>
+        </div>
+
+        <!-- Animated dashboard "demo video" (CSS-driven, plays on demand) -->
+        <div class="demo__stage" id="demoStage" aria-hidden="true">
+          <div class="demo-app">
+            <!-- Sidebar -->
+            <aside class="demo-app__side">
+              <div class="demo-app__brand">
+                <svg viewBox="0 0 100 100" width="22" height="22"><defs><linearGradient id="demoBrandG" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#demoBrandG)"/><path d="M28 72V28h8l28 30V28h8v44h-8L36 42v30z" fill="white"/></svg>
+                <span>NexusAI</span>
+              </div>
+              <nav class="demo-app__nav">
+                <a class="is-active"><span class="demo-dot" style="background:#a855f7"></span> Dashboard</a>
+                <a><span class="demo-dot" style="background:#06b6d4"></span> Inbox <em>4</em></a>
+                <a><span class="demo-dot" style="background:#10b981"></span> Tasks</a>
+                <a><span class="demo-dot" style="background:#fb923c"></span> Calendar</a>
+                <a><span class="demo-dot" style="background:#f472b6"></span> Insights</a>
+              </nav>
+              <div class="demo-app__user">
+                <div class="demo-app__avatar">HM</div>
+                <div>
+                  <div class="demo-app__user-name">Hamza Memon</div>
+                  <div class="demo-app__user-role">Pro plan</div>
                 </div>
-                <div class="mockup-chat__messages">
-                  <div class="mockup-chat__msg mockup-chat__msg--ai">What would you like to accomplish today?</div>
-                  <div class="mockup-chat__msg mockup-chat__msg--user">Help me write a project proposal</div>
-                  <div class="mockup-chat__msg mockup-chat__msg--ai">
-                    I'll draft that for you. Here's an outline:
-                    <div class="mockup-chat__list">
-                      <div>1. Executive Summary</div>
-                      <div>2. Project Goals</div>
-                      <div>3. Timeline & Budget</div>
+              </div>
+            </aside>
+
+            <!-- Main -->
+            <main class="demo-app__main">
+              <div class="demo-app__greet">
+                <div class="demo-app__greet-text">
+                  <div class="demo-app__hi">Good morning, Hamza</div>
+                  <div class="demo-app__sub">Here's your brief for Monday, May 11.</div>
+                </div>
+                <div class="demo-app__weather">
+                  <span>☀</span>
+                  <span><strong>22°</strong> Karachi · clear</span>
+                </div>
+              </div>
+
+              <!-- KPIs -->
+              <div class="demo-app__kpis">
+                <div class="demo-kpi">
+                  <div class="demo-kpi__label">Priority tasks</div>
+                  <div class="demo-kpi__num" data-from="0" data-to="12">0</div>
+                  <div class="demo-kpi__delta">+3 since Friday</div>
+                </div>
+                <div class="demo-kpi">
+                  <div class="demo-kpi__label">Meetings today</div>
+                  <div class="demo-kpi__num" data-from="0" data-to="5">0</div>
+                  <div class="demo-kpi__delta demo-kpi__delta--neutral">2 hrs blocked</div>
+                </div>
+                <div class="demo-kpi">
+                  <div class="demo-kpi__label">Inbox handled</div>
+                  <div class="demo-kpi__num" data-from="0" data-to="87" data-suffix="%">0%</div>
+                  <div class="demo-kpi__delta">14 hrs saved this week</div>
+                </div>
+              </div>
+
+              <!-- Chart -->
+              <div class="demo-app__panel">
+                <div class="demo-app__panel-head">
+                  <div>
+                    <div class="demo-app__panel-title">Productivity</div>
+                    <div class="demo-app__panel-sub">Last 7 days</div>
+                  </div>
+                  <div class="demo-app__chip">+38% vs last week</div>
+                </div>
+                <div class="demo-chart">
+                  <div class="demo-chart__bar" style="--h:38%"><span>M</span></div>
+                  <div class="demo-chart__bar" style="--h:62%"><span>T</span></div>
+                  <div class="demo-chart__bar" style="--h:48%"><span>W</span></div>
+                  <div class="demo-chart__bar" style="--h:88%"><span>T</span></div>
+                  <div class="demo-chart__bar" style="--h:72%"><span>F</span></div>
+                  <div class="demo-chart__bar demo-chart__bar--accent" style="--h:94%"><span>S</span></div>
+                  <div class="demo-chart__bar" style="--h:55%"><span>S</span></div>
+                </div>
+              </div>
+
+              <!-- Two-column: Chat + Tasks -->
+              <div class="demo-app__split">
+                <div class="demo-app__panel demo-app__panel--chat">
+                  <div class="demo-app__panel-head">
+                    <div class="demo-app__panel-title">Chat with NexusAI</div>
+                    <span class="demo-pill"><span class="demo-pill__dot"></span> live</span>
+                  </div>
+                  <div class="demo-chat">
+                    <div class="demo-chat__msg demo-chat__msg--ai">Want me to draft your standup update?</div>
+                    <div class="demo-chat__msg demo-chat__msg--user">Yes, keep it under 60 words.</div>
+                    <div class="demo-chat__typing"><span></span><span></span><span></span></div>
+                    <div class="demo-chat__msg demo-chat__msg--ai demo-chat__msg--final">
+                      <strong>Draft ready ✓</strong><br>
+                      Yesterday: shipped pricing toggle &amp; tested cursor. Today: deploying landing page to Netlify, wiring up the contact form. Blocker: none.
                     </div>
                   </div>
-                  <div class="mockup-chat__msg mockup-chat__msg--user">Perfect, start with the summary</div>
-                  <div class="mockup-chat__typing">
-                    <span></span><span></span><span></span>
-                  </div>
                 </div>
-                <div class="mockup-chat__input-bar">
-                  <div class="mockup-chat__input-field"></div>
-                  <div class="mockup-chat__send" style="background: linear-gradient(135deg, #6a11cb, #2575fc);"></div>
+
+                <div class="demo-app__panel">
+                  <div class="demo-app__panel-head">
+                    <div class="demo-app__panel-title">Today's tasks</div>
+                    <span class="demo-pill demo-pill--green"><span class="demo-pill__dot"></span> auto-prioritised</span>
+                  </div>
+                  <ul class="demo-tasks">
+                    <li class="demo-task"><span class="demo-task__check"></span> Reply to design review thread<em>10:00</em></li>
+                    <li class="demo-task"><span class="demo-task__check"></span> Ship pricing toggle to staging<em>11:30</em></li>
+                    <li class="demo-task"><span class="demo-task__check"></span> Standup &amp; weekly planning<em>14:00</em></li>
+                    <li class="demo-task"><span class="demo-task__check"></span> Deploy landing page to Netlify<em>16:00</em></li>
+                  </ul>
                 </div>
               </div>
+            </main>
+          </div>
+
+          <!-- Playback HUD -->
+          <div class="demo__hud">
+            <div class="demo__progress" id="demoProgress"><span></span></div>
+            <button class="demo__close" id="demoClose" aria-label="Close demo" data-cursor="hover">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- "Demo over" overlay -->
+          <div class="demo__end" id="demoEnd">
+            <div class="demo__end-card">
+              <div class="demo__end-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3>Like what you see?</h3>
+              <p>This animated demo was built from scratch by Hamza Memon — no video, no frameworks. Just CSS and JavaScript.</p>
+              <div class="demo__end-actions">
+                <button class="btn btn--primary magnetic" id="demoReplay" data-cursor="hover">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10"/></svg>
+                  <span>Replay</span>
+                </button>
+                <a href="#cta" class="btn btn--ghost magnetic" data-cursor="hover" id="demoHire">
+                  <span>Hire me to build yours</span>
+                </a>
+              </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge"><span class="section-badge__dot"></span> How it works</span>
+        <h2 class="section-title">Live in <span class="gradient-text">three quiet steps</span>.</h2>
+        <p class="section-subtitle">No prompt engineering. No ceremony. Just smarter days, starting today.</p>
+      </div>
+
+      <div class="how__steps">
+        <div class="how__line" aria-hidden="true"></div>
+
+        <div class="how__step reveal">
+          <div class="how__num">01</div>
+          <div class="how__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <h3 class="how__title">Install in 30 seconds</h3>
+          <p class="how__text">One click on iOS, Android, web, or desktop. Securely connect Gmail, Calendar, Slack, Notion, and Linear in a tap.</p>
+        </div>
+
+        <div class="how__step reveal">
+          <div class="how__num">02</div>
+          <div class="how__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          </div>
+          <h3 class="how__title">Teach it your taste</h3>
+          <p class="how__text">A 3-minute onboarding learns your style, your priorities, and your communication tone. The more you use it, the sharper it gets.</p>
+        </div>
+
+        <div class="how__step reveal">
+          <div class="how__num">03</div>
+          <div class="how__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3 class="how__title">Ship more, stress less</h3>
+          <p class="how__text">Wake up to a curated brief. Watch the busywork dissolve. End the day knowing the right things got done.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SHOWCASE / IMAGE GALLERY ========== -->
+  <section class="showcase" id="showcase">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge"><span class="section-badge__dot"></span> In the wild</span>
+        <h2 class="section-title">Built for <span class="gradient-text">how you actually work</span>.</h2>
+        <p class="section-subtitle">From the morning standup to shipping at midnight — NexusAI shows up where you do.</p>
+      </div>
+
+      <div class="showcase__grid">
+
+        <div class="showcase-card showcase-card--feature reveal">
+          <div class="showcase-card__media">
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=900&q=80&auto=format&fit=crop" alt="Team collaborating on a project" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+            <div class="showcase-card__media-fallback"></div>
+            <div class="showcase-card__overlay"></div>
+            <div class="showcase-card__chip">For teams</div>
+          </div>
+          <div class="showcase-card__body">
+            <h3>Standups, summarized while you sleep</h3>
+            <p>Yesterday's wins, today's blockers, tomorrow's risk — written for you in the voice of your team.</p>
+          </div>
+        </div>
+
+        <div class="showcase-card reveal">
+          <div class="showcase-card__media">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=700&q=80&auto=format&fit=crop" alt="Person using a laptop with focus" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+            <div class="showcase-card__media-fallback"></div>
+            <div class="showcase-card__overlay"></div>
+            <div class="showcase-card__chip">For founders</div>
+          </div>
+          <div class="showcase-card__body">
+            <h3>From inbox zero to insight, in one keystroke</h3>
+            <p>NexusAI triages, drafts, and surfaces only what needs your eyes.</p>
+          </div>
+        </div>
+
+        <div class="showcase-card reveal">
+          <div class="showcase-card__media">
+            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?w=700&q=80&auto=format&fit=crop" alt="Designer working at a desk" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+            <div class="showcase-card__media-fallback"></div>
+            <div class="showcase-card__overlay"></div>
+            <div class="showcase-card__chip">For designers</div>
+          </div>
+          <div class="showcase-card__body">
+            <h3>Critique, condensed. Decisions, faster.</h3>
+            <p>Drop a Figma link — get a structured review with patterns, risks, and references.</p>
+          </div>
+        </div>
+
+        <div class="showcase-card showcase-card--wide reveal">
+          <div class="showcase-card__media">
+            <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1100&q=80&auto=format&fit=crop" alt="Modern workspace with multiple displays" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+            <div class="showcase-card__media-fallback"></div>
+            <div class="showcase-card__overlay"></div>
+            <div class="showcase-card__chip">Always-on workspace</div>
+          </div>
+          <div class="showcase-card__body">
+            <h3>One context, every surface</h3>
+            <p>Mac, iPhone, browser, terminal — your assistant remembers everything you've ever talked about, with bank-grade encryption holding the line.</p>
           </div>
         </div>
 
@@ -373,66 +752,85 @@
     </div>
   </section>
 
-  <!-- ========== TESTIMONIALS SECTION ========== -->
+  <!-- ========== TESTIMONIALS ========== -->
   <section class="testimonials" id="testimonials">
     <div class="container">
-      <div class="section-header">
-        <span class="section-badge">Testimonials</span>
-        <h2 class="section-title">What People Say</h2>
-        <p class="section-subtitle">Trusted by thousands of professionals worldwide</p>
+      <div class="section-header reveal">
+        <span class="section-badge"><span class="section-badge__dot"></span> Loved by builders</span>
+        <h2 class="section-title">The <span class="gradient-text">word of mouth</span> is real.</h2>
+        <p class="section-subtitle">From engineers to founders, designers to PMs — here's what the early users are saying.</p>
       </div>
+
       <div class="testimonials__grid">
 
-        <div class="testimonial-card">
-          <div class="testimonial-card__stars">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-card__text">"NexusAI completely transformed how I manage my day. I save at least 2 hours every morning on email alone. Absolute game changer for productivity."</p>
-          <div class="testimonial-card__author">
-            <div class="testimonial-card__avatar" style="background: linear-gradient(135deg, #6a11cb, #2575fc);">H</div>
+        <div class="quote reveal">
+          <div class="quote__mark">"</div>
+          <p class="quote__text">NexusAI replaced three tools I used to juggle. The morning brief alone is worth the subscription — it's like having a chief of staff that never sleeps.</p>
+          <div class="quote__author">
+            <div class="quote__avatar" style="background: linear-gradient(135deg, #a855f7, #6366f1);">SC</div>
             <div>
-              <strong class="testimonial-card__name">Hamza</strong>
-              <span class="testimonial-card__role">Product Manager, TechCorp</span>
+              <strong>Sarah Chen</strong>
+              <span>Senior PM, Stripe</span>
             </div>
           </div>
         </div>
 
-        <div class="testimonial-card testimonial-card--featured">
-          <div class="testimonial-card__stars">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-card__text">"The scheduling feature is genius. It predicted my meeting conflicts before they even happened. I can't imagine going back to managing things manually."</p>
-          <div class="testimonial-card__author">
-            <div class="testimonial-card__avatar" style="background: linear-gradient(135deg, #ff6a00, #ee0979);">M</div>
+        <div class="quote quote--featured reveal">
+          <div class="quote__mark">"</div>
+          <p class="quote__text">I've tried every AI assistant on the market. This is the first one that actually makes my day shorter instead of louder. The scheduling is uncanny.</p>
+          <div class="quote__author">
+            <div class="quote__avatar" style="background: linear-gradient(135deg, #f472b6, #ec4899);">MR</div>
             <div>
-              <strong class="testimonial-card__name">Memon</strong>
-              <span class="testimonial-card__role">Founder, StartupXYZ</span>
+              <strong>Marcus Rodriguez</strong>
+              <span>Founder & CEO, Linearflow</span>
             </div>
           </div>
         </div>
 
-        <div class="testimonial-card">
-          <div class="testimonial-card__stars">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="testimonial-card__text">"I was skeptical at first, but the natural conversation ability is unreal. It feels like chatting with a brilliant colleague who knows everything."</p>
-          <div class="testimonial-card__author">
-            <div class="testimonial-card__avatar" style="background: linear-gradient(135deg, #11998e, #38ef7d);">HM</div>
+        <div class="quote reveal">
+          <div class="quote__mark">"</div>
+          <p class="quote__text">As a designer, I obsess over interactions. NexusAI's product is the rare AI that respects your attention instead of demanding it. Quietly brilliant.</p>
+          <div class="quote__author">
+            <div class="quote__avatar" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">PK</div>
             <div>
-              <strong class="testimonial-card__name">Hamza Memon</strong>
-              <span class="testimonial-card__role">Designer, CreativeStudio</span>
+              <strong>Priya Kapoor</strong>
+              <span>Lead Designer, Figma</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote reveal">
+          <div class="quote__mark">"</div>
+          <p class="quote__text">My team shipped 23% more sprints last quarter. Half the gain came from NexusAI catching context we used to lose between Slack and Linear.</p>
+          <div class="quote__author">
+            <div class="quote__avatar" style="background: linear-gradient(135deg, #10b981, #14b8a6);">DL</div>
+            <div>
+              <strong>Daniel Lee</strong>
+              <span>Engineering Manager, Notion</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote reveal">
+          <div class="quote__mark">"</div>
+          <p class="quote__text">The onboarding is the cleanest piece of UX I've seen all year. By minute three, it knew me better than apps I've used for years.</p>
+          <div class="quote__author">
+            <div class="quote__avatar" style="background: linear-gradient(135deg, #fb923c, #ef4444);">EW</div>
+            <div>
+              <strong>Emma Wilson</strong>
+              <span>Head of Ops, Vercel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote reveal">
+          <div class="quote__mark">"</div>
+          <p class="quote__text">I've stopped writing my own status updates. NexusAI drafts them in my voice, with the right level of detail. My PMs can't tell the difference.</p>
+          <div class="quote__author">
+            <div class="quote__avatar" style="background: linear-gradient(135deg, #8b5cf6, #d946ef);">AJ</div>
+            <div>
+              <strong>Aiden Johansson</strong>
+              <span>Staff Engineer, Supabase</span>
             </div>
           </div>
         </div>
@@ -441,65 +839,330 @@
     </div>
   </section>
 
-  <!-- ========== CTA SECTION ========== -->
-  <section class="cta-section" id="cta">
-    <div class="cta-section__bg">
-      <div class="cta-section__orb cta-section__orb--1"></div>
-      <div class="cta-section__orb cta-section__orb--2"></div>
-    </div>
-    <div class="container cta-section__inner">
-      <h2 class="cta-section__title">Ready to Supercharge<br>Your Life?</h2>
-      <p class="cta-section__text">Join over 500,000 users who are already working smarter with NexusAI. Free to start, no credit card required.</p>
-      <div class="cta-section__actions">
-        <a href="#" class="btn btn--white cta-section__btn">
-          <span>Get Started Free</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+  <!-- ========== PRICING ========== -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge"><span class="section-badge__dot"></span> Pricing</span>
+        <h2 class="section-title">Simple plans. <span class="gradient-text">No surprises.</span></h2>
+        <p class="section-subtitle">Start free. Upgrade when you're ready. Cancel anytime in two clicks.</p>
+
+        <div class="pricing__toggle reveal">
+          <button class="pricing__toggle-btn active" data-billing="monthly">Monthly</button>
+          <button class="pricing__toggle-btn" data-billing="yearly">
+            Yearly <span class="pricing__save">Save 20%</span>
+          </button>
+        </div>
       </div>
-      <p class="cta-section__note">No credit card required. Cancel anytime.</p>
+
+      <div class="pricing__grid">
+
+        <div class="price-card reveal">
+          <div class="price-card__head">
+            <h3>Starter</h3>
+            <p>For individuals exploring AI workflows.</p>
+          </div>
+          <div class="price-card__price">
+            <span class="price-card__currency">$</span>
+            <span class="price-card__amount" data-monthly="0" data-yearly="0">0</span>
+            <span class="price-card__period">forever</span>
+          </div>
+          <a href="#cta" class="btn btn--ghost btn--full magnetic" data-cursor="hover">Get started</a>
+          <ul class="price-card__features">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> 100 AI actions / month</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Calendar + email integrations</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> iOS, Android, web</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Community support</li>
+          </ul>
+        </div>
+
+        <div class="price-card price-card--featured reveal">
+          <div class="price-card__badge">Most popular</div>
+          <div class="price-card__head">
+            <h3>Pro</h3>
+            <p>For professionals who run on flow.</p>
+          </div>
+          <div class="price-card__price">
+            <span class="price-card__currency">$</span>
+            <span class="price-card__amount" data-monthly="19" data-yearly="15">19</span>
+            <span class="price-card__period">/ month</span>
+          </div>
+          <a href="#cta" class="btn btn--primary btn--full magnetic" data-cursor="hover">Start free trial</a>
+          <ul class="price-card__features">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Unlimited AI actions</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Slack, Notion, Linear, Figma</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Custom voice & tone training</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Priority support · 4hr SLA</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Advanced analytics</li>
+          </ul>
+        </div>
+
+        <div class="price-card reveal">
+          <div class="price-card__head">
+            <h3>Team</h3>
+            <p>For teams that ship together.</p>
+          </div>
+          <div class="price-card__price">
+            <span class="price-card__currency">$</span>
+            <span class="price-card__amount" data-monthly="49" data-yearly="39">49</span>
+            <span class="price-card__period">/ user / mo</span>
+          </div>
+          <a href="#cta" class="btn btn--ghost btn--full magnetic" data-cursor="hover">Talk to sales</a>
+          <ul class="price-card__features">
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Everything in Pro</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Shared knowledge base</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> SSO + SCIM provisioning</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Audit logs + admin console</li>
+            <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Dedicated success manager</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="faq" id="faq">
+    <div class="container faq__inner">
+      <div class="faq__header reveal">
+        <span class="section-badge"><span class="section-badge__dot"></span> FAQ</span>
+        <h2 class="section-title">Questions, <span class="gradient-text">answered</span>.</h2>
+        <p class="section-subtitle">Still wondering? Email us and a real person responds within four hours.</p>
+      </div>
+
+      <div class="faq__list">
+        <details class="faq-item reveal" open>
+          <summary>
+            <span>How is NexusAI different from ChatGPT or Claude?</span>
+            <span class="faq-item__chev">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="faq-item__body">
+            NexusAI lives inside the apps you already use — calendar, email, Slack, Notion, Linear — and acts on your behalf with full context. It's less of a chat window and more of a quiet teammate.
+          </div>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>Is my data used to train any models?</span>
+            <span class="faq-item__chev">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="faq-item__body">
+            Never. Your data is yours, encrypted at rest and in transit, and never used to train shared models. We're SOC 2 Type II certified and audited annually.
+          </div>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>What happens after the free trial ends?</span>
+            <span class="faq-item__chev">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="faq-item__body">
+            You drop to the Starter plan — no card required, no surprise bill. Upgrade whenever you're ready, cancel anytime.
+          </div>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>Which integrations are supported?</span>
+            <span class="faq-item__chev">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="faq-item__body">
+            Out of the box: Google Workspace, Microsoft 365, Slack, Notion, Linear, Figma, GitHub, Asana. Custom integrations available on the Team plan.
+          </div>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary>
+            <span>Can I cancel anytime?</span>
+            <span class="faq-item__chev">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="faq-item__body">
+            Yes — two clicks, no friction. We'll prorate the refund and keep your data accessible for export for 90 days.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT / CTA ========== -->
+  <section class="cta" id="cta">
+    <div class="cta__bg" aria-hidden="true">
+      <div class="cta__orb cta__orb--1"></div>
+      <div class="cta__orb cta__orb--2"></div>
+      <div class="cta__orb cta__orb--3"></div>
+    </div>
+    <div class="container cta__inner">
+
+      <div class="contact-card reveal">
+        <div class="contact-head">
+          <div class="cta__badge">
+            <span class="cta__badge-pulse"></span>
+            Get in touch
+          </div>
+          <h2 class="cta__title">
+            Let's get you a <span class="gradient-text">personalised demo</span>
+          </h2>
+          <p class="cta__text">Tell us about your team and we'll be in touch within 24 hours with a tailored walkthrough — no sales pressure, just a conversation.</p>
+        </div>
+
+        <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/?submitted=true">
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hp" hidden><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"/></label></p>
+
+          <div class="contact-form__row">
+            <div class="contact-form__field">
+              <label for="cf-name">Your name</label>
+              <input id="cf-name" type="text" name="name" required placeholder="Hamza Memon" autocomplete="name" data-cursor="hover"/>
+            </div>
+            <div class="contact-form__field">
+              <label for="cf-email">Work email</label>
+              <input id="cf-email" type="email" name="email" required placeholder="you@company.com" autocomplete="email" data-cursor="hover"/>
+            </div>
+          </div>
+          <div class="contact-form__field">
+            <label for="cf-company">Company <span class="contact-form__opt">(optional)</span></label>
+            <input id="cf-company" type="text" name="company" placeholder="Where do you work?" autocomplete="organization" data-cursor="hover"/>
+          </div>
+          <div class="contact-form__field">
+            <label for="cf-message">What are you trying to solve?</label>
+            <textarea id="cf-message" name="message" rows="4" required placeholder="Team size, current tools, the part of your day you'd like to fix…" data-cursor="hover"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full magnetic contact-form__submit" data-cursor="hover">
+            <span>Send message</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <p class="contact-form__fallback">
+            Prefer email? Reach me directly at
+            <a href="mailto:hamza.memon262830@gmail.com" data-cursor="hover">hamza.memon262830@gmail.com</a>
+          </p>
+        </form>
+
+        <div class="contact-success" id="formSuccess" hidden>
+          <div class="contact-success__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3>Thanks — message received</h3>
+          <p>Your message landed safely. I'll reach out within 24 hours from <strong>hamza.memon262830@gmail.com</strong>.</p>
+        </div>
+      </div>
+
+      <p class="cta__note">14-day free trial · Cancel anytime · Setup in 2 minutes</p>
+    </div>
+  </section>
+
+  <!-- ========== DESIGNER CREDIT (portfolio) ========== -->
+  <section class="designer" id="designer">
+    <div class="container">
+      <div class="designer-card reveal">
+        <div class="designer-card__badge">
+          <span class="designer-card__pulse"></span>
+          About this design
+        </div>
+        <h2 class="designer-card__title">
+          Designed &amp; built by <span class="gradient-text">Hamza Memon</span>
+        </h2>
+        <p class="designer-card__text">
+          This is a portfolio piece — a fully custom landing page built with HTML, CSS, and vanilla JavaScript. No frameworks, no templates, no shortcuts. If you're looking for someone to design and build pages like this for your business, let's talk.
+        </p>
+        <div class="designer-card__actions">
+          <a href="#cta" class="btn btn--primary magnetic" data-cursor="hover">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>Hire me for your landing page</span>
+          </a>
+          <a href="https://github.com/HAMZA-MEMON-0/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost magnetic" data-cursor="hover">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.6-1.3-1.6-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2.9-.3 2-.4 3-.4s2 .1 3 .4c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+            <span>github.com/HAMZA-MEMON-0</span>
+          </a>
+        </div>
+        <div class="designer-card__stack">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Playwright tested</span><span>Netlify deployed</span>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ========== FOOTER ========== -->
   <footer class="footer">
-    <div class="container footer__inner">
+    <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <a href="#" class="logo logo--light">Nexus<span>AI</span></a>
-          <p class="footer__tagline">Your intelligent AI companion for a smarter, more productive life.</p>
+          <a href="#" class="logo logo--light">
+            <svg viewBox="0 0 100 100" width="32" height="32" class="logo__mark">
+              <defs><linearGradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a855f7"/><stop offset="50%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+              <rect width="100" height="100" rx="24" fill="url(#footerGrad)"/>
+              <path d="M28 72V28h8l28 30V28h8v44h-8L36 42v30z" fill="white"/>
+            </svg>
+            <span class="logo__text">Nexus<span class="logo__accent">AI</span></span>
+          </a>
+          <p class="footer__tag">The intelligent assistant built for modern work. Quiet by design. Useful by default.</p>
+          <div class="footer__newsletter">
+            <input type="email" placeholder="your@email.com" aria-label="Email">
+            <button data-cursor="hover">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
-        <div class="footer__columns">
+        <div class="footer__cols">
           <div class="footer__col">
             <h4>Product</h4>
-            <a href="#">Features</a>
-            <a href="#">Pricing</a>
-            <a href="#">Updates</a>
+            <a href="#features" data-cursor="hover">Features</a>
+            <a href="#pricing" data-cursor="hover">Pricing</a>
+            <a href="#how" data-cursor="hover">How it Works</a>
+            <a href="#faq" data-cursor="hover">FAQ</a>
           </div>
           <div class="footer__col">
             <h4>Company</h4>
-            <a href="#">About</a>
-            <a href="#">Blog</a>
-            <a href="#">Careers</a>
+            <a href="#" data-cursor="hover">About</a>
+            <a href="#" data-cursor="hover">Blog</a>
+            <a href="#" data-cursor="hover">Careers</a>
+            <a href="#" data-cursor="hover">Press</a>
           </div>
           <div class="footer__col">
-            <h4>Legal</h4>
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-            <a href="#">Security</a>
+            <h4>Connect</h4>
+            <a href="mailto:hamza.memon262830@gmail.com" data-cursor="hover">Email</a>
+            <a href="https://github.com/HAMZA-MEMON-0/" target="_blank" rel="noopener" data-cursor="hover">GitHub</a>
+            <a href="#" data-cursor="hover">LinkedIn</a>
+            <a href="#" data-cursor="hover">Twitter / X</a>
           </div>
         </div>
       </div>
+
       <div class="footer__bottom">
         <p class="footer__copy">&copy; 2026 NexusAI. All rights reserved.</p>
+
+        <div class="footer__credit">
+          <span class="footer__credit-label">Designed &amp; built by</span>
+          <a href="https://github.com/HAMZA-MEMON-0/" target="_blank" rel="noopener" class="footer__credit-name" data-cursor="hover">
+            <span class="footer__credit-dot"></span>
+            Hamza Memon
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+
         <div class="footer__socials">
-          <a href="#" aria-label="Twitter">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <a href="https://github.com/HAMZA-MEMON-0/" target="_blank" rel="noopener" aria-label="GitHub" data-cursor="hover">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
           </a>
-          <a href="#" aria-label="GitHub">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          <a href="mailto:hamza.memon262830@gmail.com" aria-label="Email" data-cursor="hover">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </a>
-          <a href="#" aria-label="LinkedIn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <a href="#" aria-label="Twitter" data-cursor="hover">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" data-cursor="hover">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           </a>
         </div>
       </div>
